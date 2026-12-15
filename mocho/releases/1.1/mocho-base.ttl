@@ -1,0 +1,492 @@
+@prefix : <https://ise-fizkarlsruhe.github.io/ddbkg/mocho/mocho-base.ttl#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix ec: <http://www.ebu.ch/metadata/ontologies/ebucoreplus#> .
+@prefix mo: <http://purl.org/ontology/mo/> .
+@prefix aco: <https://w3id.org/ac-ontology/aco#> .
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix ddb: <http://www.deutsche-digitale-bibliothek.de/edm/> .
+@prefix edm: <http://www.europeana.eu/schemas/edm/> .
+@prefix lio: <https://w3id.org/lio/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix vra: <http://purl.org/vra/> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix doco: <http://purl.org/spar/doco/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix frbr: <http://purl.org/vocab/frbr/core#> .
+@prefix rdac: <http://rdaregistry.info/Elements/c/> .
+@prefix rdae: <http://rdaregistry.info/Elements/e/> .
+@prefix rdai: <http://rdaregistry.info/Elements/i/> .
+@prefix rdam: <http://rdaregistry.info/Elements/m/> .
+@prefix rdaw: <http://rdaregistry.info/Elements/w/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rico: <https://www.ica.org/standards/RiC/ontology#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix lrmoo: <http://iflastandards.info/ns/lrm/lrmoo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix openwemi: <https://ns.dublincore.org/openwemi/> .
+@prefix vocnet-htype: <http://ddb.vocnet.org/hierarchietyp/> .
+@prefix vocnet-mtype: <http://ddb.vocnet.org/medientyp/> .
+@prefix vocnet-sparte: <http://ddb.vocnet.org/sparte/> .
+@base <https://ise-fizkarlsruhe.github.io/ddbkg/mocho/mocho-base.ttl> .
+
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho/mocho-base.ttl> rdf:type owl:Ontology ;
+                                                                 owl:versionIRI <https://ise-fizkarlsruhe.github.io/ddbkg/mocho/releases/1.1/mocho-base.ttl> ;
+                                                                 dc:type <http://purl.obolibrary.org/obo/IAO_8000001> ;
+                                                                 dcterms:description """An extension of the Europeana Data Model (EDM) that links the records of the Deutsche Digitale Bibliothek to domain ontologies: RDA, Records in Contexts Ontology (RiC-O), Music Ontology, Audio Commons Ontology (ACO), and CIDOC CRM via LRMoo/FRBRoo. The WEMI model (Work, Expression, Manifestation, Item) serves as the central conceptual framework, with RDA entity classes as the canonical middle-layer.
+""" ;
+                                                                 dcterms:license <https://creativecommons.org/licenses/by/4.0/deed.en> ;
+                                                                 dcterms:title "Middle Ontology for Cultural Heritage Objects" ;
+                                                                 owl:versionInfo "1.1" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/elements/1.1/type
+dc:type rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/description
+dcterms:description rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/license
+dcterms:license rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/title
+dcterms:title rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#definition
+skos:definition rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#example
+skos:example rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://purl.org/vocab/frbr/core#relatedEndeavour
+frbr:relatedEndeavour rdf:type owl:ObjectProperty .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#contributor
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#contributor> rdf:type owl:ObjectProperty ;
+                                                             rdfs:range <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Agent> ;
+                                                             rdfs:comment "Ideally, mocho:contributor is defined as a sub-property of dc:contributor and dcterms:contributor. However, dcterms:contributor is defined as an annotation property, which violates OWL 2 DL profile. b in RiC-O."@en ;
+                                                             rdfs:label "mocho:contributor"@en ;
+                                                             skos:definition "An agent responsible for making contributions to the resource."@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasAdaptation
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasAdaptation> rdf:type owl:ObjectProperty ;
+                                                               rdfs:subPropertyOf frbr:relatedEndeavour ;
+                                                               owl:inverseOf <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isAdaptationOf> ;
+                                                               rdfs:comment """A work/expression adapted in another one.
+
+This property describe the modification of an original work that is sufficient in degree to warrant their being considered as new works, rather than simply different expressions of the same work. If there exists a relation of this kind among two different expressions, they always refer to different works."""@en ;
+                                                               rdfs:label "mocho:hasAdaptation"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasEmbodiment
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasEmbodiment> rdf:type owl:ObjectProperty ;
+                                                               owl:inverseOf <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isEmbodimentOf> ;
+                                                               rdfs:domain <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Expression> ;
+                                                               rdfs:range <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Manifestation> ;
+                                                               rdfs:label "mocho:hasEmbodiment"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasExemplar
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasExemplar> rdf:type owl:ObjectProperty ;
+                                                             owl:inverseOf <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isExemplarOf> ;
+                                                             rdfs:domain <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Manifestation> ;
+                                                             rdfs:range <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Item> ;
+                                                             rdfs:label "mocho:hasExemplar"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasManifestation
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasManifestation> rdf:type owl:ObjectProperty ;
+                                                                  owl:inverseOf <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isManifestationOf> ;
+                                                                  rdfs:domain <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Work> ;
+                                                                  rdfs:range <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Manifestation> ;
+                                                                  rdfs:label "mocho:hasManifestation"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasRealization
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasRealization> rdf:type owl:ObjectProperty ;
+                                                                owl:inverseOf <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isRealizationOf> ;
+                                                                rdfs:domain <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Work> ;
+                                                                rdfs:range <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Expression> ;
+                                                                rdfs:label "mocho:hasRealization"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasRepresentation
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasRepresentation> rdf:type owl:ObjectProperty ;
+                                                                   owl:inverseOf <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isRepresentationOf> ;
+                                                                   rdfs:domain <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Expression> ;
+                                                                   rdfs:range <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Item> ;
+                                                                   rdfs:label "mocho:hasRepresentation"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isAdaptationOf
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isAdaptationOf> rdf:type owl:ObjectProperty ;
+                                                                rdfs:subPropertyOf frbr:relatedEndeavour ;
+                                                                rdfs:comment "It identifies the work/expression of an adapted one."@en ;
+                                                                rdfs:label "mocho:isAdaptationOf"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isEmbodimentOf
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isEmbodimentOf> rdf:type owl:ObjectProperty ;
+                                                                rdfs:domain <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Manifestation> ;
+                                                                rdfs:range <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Expression> ;
+                                                                rdfs:label "mocho:isEmbodimentOf"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isExemplarOf
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isExemplarOf> rdf:type owl:ObjectProperty ;
+                                                              rdfs:domain <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Item> ;
+                                                              rdfs:range <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Manifestation> ;
+                                                              rdfs:label "mocho:isExemplarOf"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isManifestationOf
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isManifestationOf> rdf:type owl:ObjectProperty ;
+                                                                   rdfs:domain <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Manifestation> ;
+                                                                   rdfs:range <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Work> ;
+                                                                   rdfs:label "mocho:isManifestationOf"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isRealizationOf
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isRealizationOf> rdf:type owl:ObjectProperty ;
+                                                                 rdfs:domain <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Expression> ;
+                                                                 rdfs:range <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Work> ;
+                                                                 rdfs:label "mocho:isRealizationOf"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isRepresentationOf
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isRepresentationOf> rdf:type owl:ObjectProperty ;
+                                                                    rdfs:domain <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Item> ;
+                                                                    rdfs:range <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Expression> .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#mediaType
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#mediaType> rdf:type owl:ObjectProperty ;
+                                                           rdfs:domain edm:ProvidedCHO ;
+                                                           rdfs:range skos:Concept ;
+                                                           rdfs:comment "Links a DDB ProvidedCHO to its mediatype (DDB medientyp) concept. Mediatype values (skos:prefLabel at ddb.vocnet.org): mt001 Audio, mt002 Image, mt003 Text, mt005 Video, mt007 No digital representation, mt010 3D model."@en ;
+                                                           rdfs:label "mocho:mediaType"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#relatedEndeavor
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#relatedEndeavor> rdf:type owl:ObjectProperty ;
+                                                                 rdfs:subPropertyOf frbr:relatedEndeavour ;
+                                                                 rdf:type owl:SymmetricProperty ;
+                                                                 rdfs:domain frbr:Endeavour ;
+                                                                 rdfs:range frbr:Endeavour ;
+                                                                 rdfs:label "mocho:relatedEndeavor"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#sector
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#sector> rdf:type owl:ObjectProperty ;
+                                                        rdfs:domain edm:ProvidedCHO ;
+                                                        rdfs:range skos:Concept ;
+                                                        rdfs:comment "Links a DDB ProvidedCHO to its institutional sector (DDB sparte) concept. Sector values (skos:prefLabel at ddb.vocnet.org): sparte001 Archive, sparte002 Library, sparte003 Monument protection, sparte004 Research, sparte005 Media, sparte006 Museum, sparte007 Other."@en ;
+                                                        rdfs:label "mocho:sector"@en .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#mimeType
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#mimeType> rdf:type owl:DatatypeProperty ;
+                                                          rdfs:domain edm:WebResource ;
+                                                          rdfs:range xsd:string ;
+                                                          rdfs:comment "MIME type of the digital binary associated with this WebResource. Sourced from binaries.binary[].mimetype in the DDB JSON API response (non-EDM field). Example: \"image/jpeg\"."@en ;
+                                                          rdfs:label "mocho:mimeType"@en .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://purl.org/NET/c4dm/event.owl#Event
+<http://purl.org/NET/c4dm/event.owl#Event> rdf:type owl:Class .
+
+
+###  http://purl.org/dc/terms/Agent
+dcterms:Agent rdf:type owl:Class .
+
+
+###  http://purl.org/vocab/frbr/core#Concept
+frbr:Concept rdf:type owl:Class .
+
+
+###  http://purl.org/vocab/frbr/core#CorporateBody
+frbr:CorporateBody rdf:type owl:Class .
+
+
+###  http://purl.org/vocab/frbr/core#Endeavour
+frbr:Endeavour rdf:type owl:Class .
+
+
+###  http://purl.org/vocab/frbr/core#Event
+frbr:Event rdf:type owl:Class .
+
+
+###  http://purl.org/vocab/frbr/core#Person
+frbr:Person rdf:type owl:Class .
+
+
+###  http://purl.org/vocab/frbr/core#Place
+frbr:Place rdf:type owl:Class .
+
+
+###  http://purl.org/vocab/frbr/core#ResponsibleEntity
+frbr:ResponsibleEntity rdf:type owl:Class .
+
+
+###  http://purl.org/vra/Agent
+vra:Agent rdf:type owl:Class .
+
+
+###  http://rdaregistry.info/Elements/c/C10002
+rdac:C10002 rdf:type owl:Class .
+
+
+###  http://rdaregistry.info/Elements/c/C10004
+rdac:C10004 rdf:type owl:Class .
+
+
+###  http://rdaregistry.info/Elements/c/C10005
+rdac:C10005 rdf:type owl:Class .
+
+
+###  http://rdaregistry.info/Elements/c/C10008
+rdac:C10008 rdf:type owl:Class .
+
+
+###  http://rdaregistry.info/Elements/c/C10011
+rdac:C10011 rdf:type owl:Class .
+
+
+###  http://www.europeana.eu/schemas/edm/Agent
+edm:Agent rdf:type owl:Class .
+
+
+###  http://www.europeana.eu/schemas/edm/Event
+edm:Event rdf:type owl:Class .
+
+
+###  http://www.europeana.eu/schemas/edm/Place
+edm:Place rdf:type owl:Class .
+
+
+###  http://www.europeana.eu/schemas/edm/ProvidedCHO
+edm:ProvidedCHO rdf:type owl:Class .
+
+
+###  http://www.europeana.eu/schemas/edm/TimeSpan
+edm:TimeSpan rdf:type owl:Class .
+
+
+###  http://www.europeana.eu/schemas/edm/WebResource
+edm:WebResource rdf:type owl:Class .
+
+
+###  http://www.w3.org/2004/02/skos/core#Concept
+skos:Concept rdf:type owl:Class .
+
+
+###  http://xmlns.com/foaf/0.1/Agent
+foaf:Agent rdf:type owl:Class .
+
+
+###  http://xmlns.com/foaf/0.1/Group
+foaf:Group rdf:type owl:Class .
+
+
+###  http://xmlns.com/foaf/0.1/Person
+foaf:Person rdf:type owl:Class .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Agent
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Agent> rdf:type owl:Class ;
+                                                       rdfs:subClassOf dcterms:Agent ,
+                                                                       frbr:ResponsibleEntity ,
+                                                                       vra:Agent ,
+                                                                       rdac:C10002 ,
+                                                                       edm:Agent ,
+                                                                       foaf:Agent ,
+                                                                       rico:Agent ;
+                                                       rdfs:label "mocho:Agent"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#CollectiveAgent
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#CollectiveAgent> rdf:type owl:Class ;
+                                                                 rdfs:subClassOf rdac:C10011 ,
+                                                                                 foaf:Group ,
+                                                                                 <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Agent> ,
+                                                                                 rico:Group ;
+                                                                 rdfs:label "mocho:CollectiveAgent"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Concept
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Concept> rdf:type owl:Class ;
+                                                         rdfs:subClassOf frbr:Concept ,
+                                                                         skos:Concept ,
+                                                                         rico:Concept ;
+                                                         rdfs:label "mocho:Concept"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#CorporateBody
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#CorporateBody> rdf:type owl:Class ;
+                                                               rdfs:subClassOf frbr:CorporateBody ,
+                                                                               rdac:C10005 ,
+                                                                               <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#CollectiveAgent> ;
+                                                               rdfs:label "mocho:CorporateBody"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Event
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Event> rdf:type owl:Class ;
+                                                       rdfs:subClassOf <http://purl.org/NET/c4dm/event.owl#Event> ,
+                                                                       frbr:Event ,
+                                                                       edm:Event ;
+                                                       rdfs:label "mocho:Event"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Expression
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Expression> rdf:type owl:Class ;
+                                                            rdfs:subClassOf openwemi:Expression ;
+                                                            rdfs:comment "In the SemDH 2026 submission, it was mentioned that MOCHO's WEMI classes are model as Subclass-UnionOf, c.f. every instance of mocho:Expression must be an instance of one of the domain classes. It is a necessary condition for mocho:Expression, but the domain instance are not automatically classified as mocho:Expression. It has to be explicitly asserted that x is an instance of mocho:Expression."@en ;
+                                                            rdfs:label "mocho:Expression"@en ;
+                                                            skos:definition "An intellectual or artistic realization of a work in the form of alpha-numeric, musical or choreographic notation, sound, image, object, movement, etc., or any combination of such forms."@en ;
+                                                            skos:example "Goethe's Faust in French"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Family
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Family> rdf:type owl:Class ;
+                                                        rdfs:subClassOf rdac:C10008 ,
+                                                                        <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#CollectiveAgent> ;
+                                                        rdfs:label "mocho:Family"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#ImageManifestation
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#ImageManifestation> rdf:type owl:Class ;
+                                                                    rdfs:subClassOf <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Manifestation> ;
+                                                                    rdfs:comment "A photo ProvidedCHO (DDB mediatype mt002) at Manifestation level. Distinct from mocho:ImageObject, the digital image file (edm:WebResource)."@en ;
+                                                                    rdfs:label "mocho:ImageManifestation"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#ImageObject
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#ImageObject> rdf:type owl:Class ;
+                                                             rdfs:subClassOf <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Manifestation> ;
+                                                             rdfs:comment "A digital image carrier at Manifestation level: a scan, online image file, or digital reproduction."@en ;
+                                                             rdfs:label "mocho:ImageObject"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#ImageWork
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#ImageWork> rdf:type owl:Class ;
+                                                           rdfs:subClassOf <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Work> ;
+                                                           rdfs:comment """A photographic or visual image artifact treated as a Work-level entity: the photograph, slide, negative, or postcard is itself the creative artifact collected and described.
+
+Distinct from vra:Image (used for documentation images of artworks) in that mocho:ImageWork makes the Work-level WEMI commitment explicit via its subClassOf chain."""@en ;
+                                                           rdfs:label "mocho:ImageWork"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#ImmovableWork
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#ImmovableWork> rdf:type owl:Class ;
+                                                               rdfs:subClassOf <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Work> ;
+                                                               rdfs:comment "A cultural heritage object fixed in the built environment: buildings, monuments, memorials, and architectural sites. Distinct from moveable built objects (furniture, stage sets) which remain vra:Work. Analogous to CIDOC-CRM crm:E25 Human-Made Feature."@en ;
+                                                               rdfs:label "mocho:ImmovableWork"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Item
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Item> rdf:type owl:Class ;
+                                                      rdfs:subClassOf openwemi:Item ;
+                                                      rdfs:comment "In the SemDH 2026 submission, it was mentioned that MOCHO's WEMI classes are model as Subclass-UnionOf, c.f. every instance of mocho:Item must be an instance of one of the domain classes. It is a necessary condition for mocho:Item, but the domain instance are not automatically classified as mocho:Item. It has to be explicitly asserted that x is an instance of mocho:Item."@en ;
+                                                      rdfs:label "mocho:Item"@en ;
+                                                      skos:definition "A single exemplar or instance of a manifestation."@en ;
+                                                      skos:example "A copy of Goethe's Faust"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Manifestation
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Manifestation> rdf:type owl:Class ;
+                                                               rdfs:subClassOf openwemi:Manifestation ;
+                                                               rdfs:comment "In the SemDH 2026 submission, it was mentioned that MOCHO's WEMI classes are model as Subclass-UnionOf, c.f. every instance of mocho:Manifestation must be an instance of one of the domain classes. It is a necessary condition for mocho:Manifestation, but the domain instance are not automatically classified as mocho:Manifestation. It has to be explicitly asserted that x is an instance of mocho:Manifestation."@en ;
+                                                               rdfs:label "mocho:Manifestation"@en ;
+                                                               skos:definition "A physical embodiment of an expression of a work."@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Person
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Person> rdf:type owl:Class ;
+                                                        rdfs:subClassOf frbr:Person ,
+                                                                        rdac:C10004 ,
+                                                                        foaf:Person ,
+                                                                        <https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Agent> ,
+                                                                        rico:Person ;
+                                                        rdfs:label "mocho:Person"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Place
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Place> rdf:type owl:Class ;
+                                                       rdfs:subClassOf frbr:Place ,
+                                                                       edm:Place ;
+                                                       rdfs:label "mocho:Place"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#TimeSpan
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#TimeSpan> rdf:type owl:Class ;
+                                                          rdfs:subClassOf edm:TimeSpan ;
+                                                          rdfs:label "mocho:TimeSpan"@en .
+
+
+###  https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Work
+<https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Work> rdf:type owl:Class ;
+                                                      rdfs:subClassOf openwemi:Work ;
+                                                      rdfs:comment "In the SemDH 2026 submission, it was mentioned that MOCHO's WEMI classes are model as Subclass-UnionOf, c.f. every instance of mocho:Work must be an instance of one of the domain classes. It is a necessary condition for mocho:Work, but the domain instance are not automatically classified as mocho:Work. It has to be explicitly asserted that x is an instance of mocho:Work."@en ;
+                                                      rdfs:label "mocho:Work"@en ;
+                                                      skos:definition "A distinct intellectual or artistic creation, that is, the intellectual or artistic content."@en ;
+                                                      skos:example "Goethe's Faust"@en .
+
+
+###  https://ns.dublincore.org/openwemi/Expression
+openwemi:Expression rdf:type owl:Class .
+
+
+###  https://ns.dublincore.org/openwemi/Item
+openwemi:Item rdf:type owl:Class .
+
+
+###  https://ns.dublincore.org/openwemi/Manifestation
+openwemi:Manifestation rdf:type owl:Class .
+
+
+###  https://ns.dublincore.org/openwemi/Work
+openwemi:Work rdf:type owl:Class .
+
+
+###  https://www.ica.org/standards/RiC/ontology#Agent
+rico:Agent rdf:type owl:Class .
+
+
+###  https://www.ica.org/standards/RiC/ontology#Concept
+rico:Concept rdf:type owl:Class .
+
+
+###  https://www.ica.org/standards/RiC/ontology#Group
+rico:Group rdf:type owl:Class .
+
+
+###  https://www.ica.org/standards/RiC/ontology#Person
+rico:Person rdf:type owl:Class .
+
+
+###  Generated by the OWL API (version 4.5.29) https://github.com/owlcs/owlapi

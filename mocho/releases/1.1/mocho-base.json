@@ -1,0 +1,620 @@
+{
+  "graphs" : [ {
+    "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho/mocho-base.json",
+    "meta" : {
+      "basicPropertyValues" : [ {
+        "pred" : "http://purl.org/dc/elements/1.1/type",
+        "val" : "http://purl.obolibrary.org/obo/IAO_8000001"
+      }, {
+        "pred" : "http://purl.org/dc/terms/description",
+        "val" : "An extension of the Europeana Data Model (EDM) that links the records of the Deutsche Digitale Bibliothek to domain ontologies: RDA, Records in Contexts Ontology (RiC-O), Music Ontology, Audio Commons Ontology (ACO), and CIDOC CRM via LRMoo/FRBRoo. The WEMI model (Work, Expression, Manifestation, Item) serves as the central conceptual framework, with RDA entity classes as the canonical middle-layer.\n"
+      }, {
+        "pred" : "http://purl.org/dc/terms/license",
+        "val" : "https://creativecommons.org/licenses/by/4.0/deed.en"
+      }, {
+        "pred" : "http://purl.org/dc/terms/title",
+        "val" : "Middle Ontology for Cultural Heritage Objects"
+      }, {
+        "pred" : "http://www.w3.org/2002/07/owl#versionInfo",
+        "val" : "1.1"
+      } ],
+      "version" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho/releases/1.1/mocho-base.json"
+    },
+    "nodes" : [ {
+      "id" : "http://purl.org/NET/c4dm/event.owl#Event",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://purl.org/dc/terms/Agent",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://purl.org/vocab/frbr/core#Concept",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://purl.org/vocab/frbr/core#CorporateBody",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://purl.org/vocab/frbr/core#Endeavour",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://purl.org/vocab/frbr/core#Event",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://purl.org/vocab/frbr/core#Person",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://purl.org/vocab/frbr/core#Place",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://purl.org/vocab/frbr/core#ResponsibleEntity",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://purl.org/vra/Agent",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://rdaregistry.info/Elements/c/C10002",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://rdaregistry.info/Elements/c/C10004",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://rdaregistry.info/Elements/c/C10005",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://rdaregistry.info/Elements/c/C10008",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://rdaregistry.info/Elements/c/C10011",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://www.europeana.eu/schemas/edm/Agent",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://www.europeana.eu/schemas/edm/Event",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://www.europeana.eu/schemas/edm/Place",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://www.europeana.eu/schemas/edm/ProvidedCHO",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://www.europeana.eu/schemas/edm/TimeSpan",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://www.europeana.eu/schemas/edm/WebResource",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://www.w3.org/2004/02/skos/core#Concept",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://xmlns.com/foaf/0.1/Agent",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://xmlns.com/foaf/0.1/Group",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://xmlns.com/foaf/0.1/Person",
+      "type" : "CLASS"
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Agent",
+      "lbl" : "mocho:Agent",
+      "type" : "CLASS"
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#CollectiveAgent",
+      "lbl" : "mocho:CollectiveAgent",
+      "type" : "CLASS"
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Concept",
+      "lbl" : "mocho:Concept",
+      "type" : "CLASS"
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#CorporateBody",
+      "lbl" : "mocho:CorporateBody",
+      "type" : "CLASS"
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Event",
+      "lbl" : "mocho:Event",
+      "type" : "CLASS"
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Expression",
+      "lbl" : "mocho:Expression",
+      "type" : "CLASS",
+      "meta" : {
+        "comments" : [ "In the SemDH 2026 submission, it was mentioned that MOCHO's WEMI classes are model as Subclass-UnionOf, c.f. every instance of mocho:Expression must be an instance of one of the domain classes. It is a necessary condition for mocho:Expression, but the domain instance are not automatically classified as mocho:Expression. It has to be explicitly asserted that x is an instance of mocho:Expression." ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://www.w3.org/2004/02/skos/core#definition",
+          "val" : "An intellectual or artistic realization of a work in the form of alpha-numeric, musical or choreographic notation, sound, image, object, movement, etc., or any combination of such forms."
+        }, {
+          "pred" : "http://www.w3.org/2004/02/skos/core#example",
+          "val" : "Goethe's Faust in French"
+        } ]
+      }
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Family",
+      "lbl" : "mocho:Family",
+      "type" : "CLASS"
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#ImageManifestation",
+      "lbl" : "mocho:ImageManifestation",
+      "type" : "CLASS",
+      "meta" : {
+        "comments" : [ "A photo ProvidedCHO (DDB mediatype mt002) at Manifestation level. Distinct from mocho:ImageObject, the digital image file (edm:WebResource)." ]
+      }
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#ImageObject",
+      "lbl" : "mocho:ImageObject",
+      "type" : "CLASS",
+      "meta" : {
+        "comments" : [ "A digital image carrier at Manifestation level: a scan, online image file, or digital reproduction." ]
+      }
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#ImageWork",
+      "lbl" : "mocho:ImageWork",
+      "type" : "CLASS",
+      "meta" : {
+        "comments" : [ "A photographic or visual image artifact treated as a Work-level entity: the photograph, slide, negative, or postcard is itself the creative artifact collected and described.\n\nDistinct from vra:Image (used for documentation images of artworks) in that mocho:ImageWork makes the Work-level WEMI commitment explicit via its subClassOf chain." ]
+      }
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#ImmovableWork",
+      "lbl" : "mocho:ImmovableWork",
+      "type" : "CLASS",
+      "meta" : {
+        "comments" : [ "A cultural heritage object fixed in the built environment: buildings, monuments, memorials, and architectural sites. Distinct from moveable built objects (furniture, stage sets) which remain vra:Work. Analogous to CIDOC-CRM crm:E25 Human-Made Feature." ]
+      }
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Item",
+      "lbl" : "mocho:Item",
+      "type" : "CLASS",
+      "meta" : {
+        "comments" : [ "In the SemDH 2026 submission, it was mentioned that MOCHO's WEMI classes are model as Subclass-UnionOf, c.f. every instance of mocho:Item must be an instance of one of the domain classes. It is a necessary condition for mocho:Item, but the domain instance are not automatically classified as mocho:Item. It has to be explicitly asserted that x is an instance of mocho:Item." ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://www.w3.org/2004/02/skos/core#definition",
+          "val" : "A single exemplar or instance of a manifestation."
+        }, {
+          "pred" : "http://www.w3.org/2004/02/skos/core#example",
+          "val" : "A copy of Goethe's Faust"
+        } ]
+      }
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Manifestation",
+      "lbl" : "mocho:Manifestation",
+      "type" : "CLASS",
+      "meta" : {
+        "comments" : [ "In the SemDH 2026 submission, it was mentioned that MOCHO's WEMI classes are model as Subclass-UnionOf, c.f. every instance of mocho:Manifestation must be an instance of one of the domain classes. It is a necessary condition for mocho:Manifestation, but the domain instance are not automatically classified as mocho:Manifestation. It has to be explicitly asserted that x is an instance of mocho:Manifestation." ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://www.w3.org/2004/02/skos/core#definition",
+          "val" : "A physical embodiment of an expression of a work."
+        } ]
+      }
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Person",
+      "lbl" : "mocho:Person",
+      "type" : "CLASS"
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Place",
+      "lbl" : "mocho:Place",
+      "type" : "CLASS"
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#TimeSpan",
+      "lbl" : "mocho:TimeSpan",
+      "type" : "CLASS"
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Work",
+      "lbl" : "mocho:Work",
+      "type" : "CLASS",
+      "meta" : {
+        "comments" : [ "In the SemDH 2026 submission, it was mentioned that MOCHO's WEMI classes are model as Subclass-UnionOf, c.f. every instance of mocho:Work must be an instance of one of the domain classes. It is a necessary condition for mocho:Work, but the domain instance are not automatically classified as mocho:Work. It has to be explicitly asserted that x is an instance of mocho:Work." ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://www.w3.org/2004/02/skos/core#definition",
+          "val" : "A distinct intellectual or artistic creation, that is, the intellectual or artistic content."
+        }, {
+          "pred" : "http://www.w3.org/2004/02/skos/core#example",
+          "val" : "Goethe's Faust"
+        } ]
+      }
+    }, {
+      "id" : "https://ns.dublincore.org/openwemi/Expression",
+      "type" : "CLASS"
+    }, {
+      "id" : "https://ns.dublincore.org/openwemi/Item",
+      "type" : "CLASS"
+    }, {
+      "id" : "https://ns.dublincore.org/openwemi/Manifestation",
+      "type" : "CLASS"
+    }, {
+      "id" : "https://ns.dublincore.org/openwemi/Work",
+      "type" : "CLASS"
+    }, {
+      "id" : "https://www.ica.org/standards/RiC/ontology#Agent",
+      "type" : "CLASS"
+    }, {
+      "id" : "https://www.ica.org/standards/RiC/ontology#Concept",
+      "type" : "CLASS"
+    }, {
+      "id" : "https://www.ica.org/standards/RiC/ontology#Group",
+      "type" : "CLASS"
+    }, {
+      "id" : "https://www.ica.org/standards/RiC/ontology#Person",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://purl.org/vocab/frbr/core#relatedEndeavour",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT"
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#contributor",
+      "lbl" : "mocho:contributor",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT",
+      "meta" : {
+        "comments" : [ "Ideally, mocho:contributor is defined as a sub-property of dc:contributor and dcterms:contributor. However, dcterms:contributor is defined as an annotation property, which violates OWL 2 DL profile. b in RiC-O." ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://www.w3.org/2004/02/skos/core#definition",
+          "val" : "An agent responsible for making contributions to the resource."
+        } ]
+      }
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasAdaptation",
+      "lbl" : "mocho:hasAdaptation",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT",
+      "meta" : {
+        "comments" : [ "A work/expression adapted in another one.\n\nThis property describe the modification of an original work that is sufficient in degree to warrant their being considered as new works, rather than simply different expressions of the same work. If there exists a relation of this kind among two different expressions, they always refer to different works." ]
+      }
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasEmbodiment",
+      "lbl" : "mocho:hasEmbodiment",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT"
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasExemplar",
+      "lbl" : "mocho:hasExemplar",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT"
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasManifestation",
+      "lbl" : "mocho:hasManifestation",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT"
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasRealization",
+      "lbl" : "mocho:hasRealization",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT"
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasRepresentation",
+      "lbl" : "mocho:hasRepresentation",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT"
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isAdaptationOf",
+      "lbl" : "mocho:isAdaptationOf",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT",
+      "meta" : {
+        "comments" : [ "It identifies the work/expression of an adapted one." ]
+      }
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isEmbodimentOf",
+      "lbl" : "mocho:isEmbodimentOf",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT"
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isExemplarOf",
+      "lbl" : "mocho:isExemplarOf",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT"
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isManifestationOf",
+      "lbl" : "mocho:isManifestationOf",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT"
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isRealizationOf",
+      "lbl" : "mocho:isRealizationOf",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT"
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isRepresentationOf",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT"
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#mediaType",
+      "lbl" : "mocho:mediaType",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT",
+      "meta" : {
+        "comments" : [ "Links a DDB ProvidedCHO to its mediatype (DDB medientyp) concept. Mediatype values (skos:prefLabel at ddb.vocnet.org): mt001 Audio, mt002 Image, mt003 Text, mt005 Video, mt007 No digital representation, mt010 3D model." ]
+      }
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#relatedEndeavor",
+      "lbl" : "mocho:relatedEndeavor",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT"
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#sector",
+      "lbl" : "mocho:sector",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT",
+      "meta" : {
+        "comments" : [ "Links a DDB ProvidedCHO to its institutional sector (DDB sparte) concept. Sector values (skos:prefLabel at ddb.vocnet.org): sparte001 Archive, sparte002 Library, sparte003 Monument protection, sparte004 Research, sparte005 Media, sparte006 Museum, sparte007 Other." ]
+      }
+    }, {
+      "id" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#mimeType",
+      "lbl" : "mocho:mimeType",
+      "type" : "PROPERTY",
+      "propertyType" : "DATA",
+      "meta" : {
+        "comments" : [ "MIME type of the digital binary associated with this WebResource. Sourced from binaries.binary[].mimetype in the DDB JSON API response (non-EDM field). Example: \"image/jpeg\"." ]
+      }
+    }, {
+      "id" : "http://purl.org/dc/elements/1.1/type",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    }, {
+      "id" : "http://purl.org/dc/terms/description",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    }, {
+      "id" : "http://purl.org/dc/terms/license",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    }, {
+      "id" : "http://purl.org/dc/terms/title",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    }, {
+      "id" : "http://www.w3.org/2004/02/skos/core#definition",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    }, {
+      "id" : "http://www.w3.org/2004/02/skos/core#example",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    } ],
+    "edges" : [ {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Agent",
+      "pred" : "is_a",
+      "obj" : "http://purl.org/dc/terms/Agent"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Agent",
+      "pred" : "is_a",
+      "obj" : "http://purl.org/vocab/frbr/core#ResponsibleEntity"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Agent",
+      "pred" : "is_a",
+      "obj" : "http://purl.org/vra/Agent"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Agent",
+      "pred" : "is_a",
+      "obj" : "http://rdaregistry.info/Elements/c/C10002"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Agent",
+      "pred" : "is_a",
+      "obj" : "http://www.europeana.eu/schemas/edm/Agent"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Agent",
+      "pred" : "is_a",
+      "obj" : "http://xmlns.com/foaf/0.1/Agent"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Agent",
+      "pred" : "is_a",
+      "obj" : "https://www.ica.org/standards/RiC/ontology#Agent"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#CollectiveAgent",
+      "pred" : "is_a",
+      "obj" : "http://rdaregistry.info/Elements/c/C10011"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#CollectiveAgent",
+      "pred" : "is_a",
+      "obj" : "http://xmlns.com/foaf/0.1/Group"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#CollectiveAgent",
+      "pred" : "is_a",
+      "obj" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Agent"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#CollectiveAgent",
+      "pred" : "is_a",
+      "obj" : "https://www.ica.org/standards/RiC/ontology#Group"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Concept",
+      "pred" : "is_a",
+      "obj" : "http://purl.org/vocab/frbr/core#Concept"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Concept",
+      "pred" : "is_a",
+      "obj" : "http://www.w3.org/2004/02/skos/core#Concept"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Concept",
+      "pred" : "is_a",
+      "obj" : "https://www.ica.org/standards/RiC/ontology#Concept"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#CorporateBody",
+      "pred" : "is_a",
+      "obj" : "http://purl.org/vocab/frbr/core#CorporateBody"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#CorporateBody",
+      "pred" : "is_a",
+      "obj" : "http://rdaregistry.info/Elements/c/C10005"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#CorporateBody",
+      "pred" : "is_a",
+      "obj" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#CollectiveAgent"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Event",
+      "pred" : "is_a",
+      "obj" : "http://purl.org/NET/c4dm/event.owl#Event"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Event",
+      "pred" : "is_a",
+      "obj" : "http://purl.org/vocab/frbr/core#Event"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Event",
+      "pred" : "is_a",
+      "obj" : "http://www.europeana.eu/schemas/edm/Event"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Expression",
+      "pred" : "is_a",
+      "obj" : "https://ns.dublincore.org/openwemi/Expression"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Family",
+      "pred" : "is_a",
+      "obj" : "http://rdaregistry.info/Elements/c/C10008"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Family",
+      "pred" : "is_a",
+      "obj" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#CollectiveAgent"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#ImageManifestation",
+      "pred" : "is_a",
+      "obj" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Manifestation"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#ImageObject",
+      "pred" : "is_a",
+      "obj" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Manifestation"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#ImageWork",
+      "pred" : "is_a",
+      "obj" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Work"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#ImmovableWork",
+      "pred" : "is_a",
+      "obj" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Work"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Item",
+      "pred" : "is_a",
+      "obj" : "https://ns.dublincore.org/openwemi/Item"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Manifestation",
+      "pred" : "is_a",
+      "obj" : "https://ns.dublincore.org/openwemi/Manifestation"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Person",
+      "pred" : "is_a",
+      "obj" : "http://purl.org/vocab/frbr/core#Person"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Person",
+      "pred" : "is_a",
+      "obj" : "http://rdaregistry.info/Elements/c/C10004"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Person",
+      "pred" : "is_a",
+      "obj" : "http://xmlns.com/foaf/0.1/Person"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Person",
+      "pred" : "is_a",
+      "obj" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Agent"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Person",
+      "pred" : "is_a",
+      "obj" : "https://www.ica.org/standards/RiC/ontology#Person"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Place",
+      "pred" : "is_a",
+      "obj" : "http://purl.org/vocab/frbr/core#Place"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Place",
+      "pred" : "is_a",
+      "obj" : "http://www.europeana.eu/schemas/edm/Place"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#TimeSpan",
+      "pred" : "is_a",
+      "obj" : "http://www.europeana.eu/schemas/edm/TimeSpan"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Work",
+      "pred" : "is_a",
+      "obj" : "https://ns.dublincore.org/openwemi/Work"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasAdaptation",
+      "pred" : "subPropertyOf",
+      "obj" : "http://purl.org/vocab/frbr/core#relatedEndeavour"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isAdaptationOf",
+      "pred" : "subPropertyOf",
+      "obj" : "http://purl.org/vocab/frbr/core#relatedEndeavour"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#relatedEndeavor",
+      "pred" : "subPropertyOf",
+      "obj" : "http://purl.org/vocab/frbr/core#relatedEndeavour"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasAdaptation",
+      "pred" : "inverseOf",
+      "obj" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isAdaptationOf"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasEmbodiment",
+      "pred" : "inverseOf",
+      "obj" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isEmbodimentOf"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasExemplar",
+      "pred" : "inverseOf",
+      "obj" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isExemplarOf"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasManifestation",
+      "pred" : "inverseOf",
+      "obj" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isManifestationOf"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasRealization",
+      "pred" : "inverseOf",
+      "obj" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isRealizationOf"
+    }, {
+      "sub" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasRepresentation",
+      "pred" : "inverseOf",
+      "obj" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isRepresentationOf"
+    } ],
+    "domainRangeAxioms" : [ {
+      "predicateId" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasEmbodiment",
+      "domainClassIds" : [ "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Expression" ],
+      "rangeClassIds" : [ "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Manifestation" ]
+    }, {
+      "predicateId" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasExemplar",
+      "domainClassIds" : [ "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Manifestation" ],
+      "rangeClassIds" : [ "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Item" ]
+    }, {
+      "predicateId" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasManifestation",
+      "domainClassIds" : [ "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Work" ],
+      "rangeClassIds" : [ "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Manifestation" ]
+    }, {
+      "predicateId" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasRealization",
+      "domainClassIds" : [ "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Work" ],
+      "rangeClassIds" : [ "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Expression" ]
+    }, {
+      "predicateId" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#hasRepresentation",
+      "domainClassIds" : [ "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Expression" ],
+      "rangeClassIds" : [ "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Item" ]
+    }, {
+      "predicateId" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isEmbodimentOf",
+      "domainClassIds" : [ "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Manifestation" ],
+      "rangeClassIds" : [ "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Expression" ]
+    }, {
+      "predicateId" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isExemplarOf",
+      "domainClassIds" : [ "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Item" ],
+      "rangeClassIds" : [ "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Manifestation" ]
+    }, {
+      "predicateId" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isManifestationOf",
+      "domainClassIds" : [ "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Manifestation" ],
+      "rangeClassIds" : [ "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Work" ]
+    }, {
+      "predicateId" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isRealizationOf",
+      "domainClassIds" : [ "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Expression" ],
+      "rangeClassIds" : [ "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Work" ]
+    }, {
+      "predicateId" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#isRepresentationOf",
+      "domainClassIds" : [ "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Item" ],
+      "rangeClassIds" : [ "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Expression" ]
+    }, {
+      "predicateId" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#mediaType",
+      "domainClassIds" : [ "http://www.europeana.eu/schemas/edm/ProvidedCHO" ],
+      "rangeClassIds" : [ "http://www.w3.org/2004/02/skos/core#Concept" ]
+    }, {
+      "predicateId" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#relatedEndeavor",
+      "domainClassIds" : [ "http://purl.org/vocab/frbr/core#Endeavour" ],
+      "rangeClassIds" : [ "http://purl.org/vocab/frbr/core#Endeavour" ]
+    }, {
+      "predicateId" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#sector",
+      "domainClassIds" : [ "http://www.europeana.eu/schemas/edm/ProvidedCHO" ],
+      "rangeClassIds" : [ "http://www.w3.org/2004/02/skos/core#Concept" ]
+    }, {
+      "predicateId" : "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#contributor",
+      "rangeClassIds" : [ "https://ise-fizkarlsruhe.github.io/ddbkg/mocho#Agent" ]
+    } ]
+  } ]
+}
